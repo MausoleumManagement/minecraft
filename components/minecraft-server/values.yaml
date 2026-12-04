@@ -4,6 +4,12 @@ serviceAnnotations:
   kube-vip.io/loadbalancerIPs: 192.168.14.10
 serviceLabels: {}
 
+image:
+  repository: itzg/minecraft-server
+  # AllTheMods 10 requires Java 21 afaik.  We can always upgrade later
+  # https://github.com/itzg/docker-minecraft-server/releases
+  tag: 2026.11.1-java21
+  pullPolicy: IfNotPresent
 
 resources:
   requests:
@@ -14,6 +20,10 @@ resources:
 # https://docker-minecraft-server.readthedocs.io/en/latest/configuration/jvm-options/#enable-aikars-flags
 extraEnv:
   USE_AIKAR_FLAGS: "true"
+  # Pin NeoForge: the image otherwise resolves the latest 21.1.x on every
+  # container start, which can drift underneath vanilla clients 
+  # 21.1.224 matches what we set up the server with, and until we mess with that, let's stick with it
+  NEOFORGE_VERSION: "21.1.224"
   # the AllTheMods zipfile for servers seems to not work with downloadModpackUrl
   # https://docker-minecraft-server.readthedocs.io/en/latest/mods-and-plugins/#generic-pack-files
   # TODO: fix; commented out to debug startup issue with already installed modpack
@@ -151,8 +161,7 @@ mcbackup:
       cpu: 500m
 
   repository: itzg/mc-backup
-  # TODO: using the latest image is the default, but not cool
-  tag: latest
+  tag: 2026.11.2
   pullPolicy: IfNotPresent
 
 

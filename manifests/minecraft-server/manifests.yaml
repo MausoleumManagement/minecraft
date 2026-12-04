@@ -158,10 +158,12 @@ spec:
               name: minecraft-curseforge
         - name: CF_PARALLEL_DOWNLOADS
           value: "4"
+        - name: NEOFORGE_VERSION
+          value: 21.1.224
         - name: USE_AIKAR_FLAGS
           value: "true"
-        image: itzg/minecraft-server:latest
-        imagePullPolicy: Always
+        image: itzg/minecraft-server:2026.11.1-java21
+        imagePullPolicy: IfNotPresent
         livenessProbe:
           exec:
             command:
