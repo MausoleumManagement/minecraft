@@ -8,7 +8,7 @@ image:
   repository: itzg/minecraft-server
   # AllTheMods 10 requires Java 21 afaik.  We can always upgrade later
   # https://github.com/itzg/docker-minecraft-server/releases
-  tag: 2026.11.1-java21
+  tag: 2026.11.1-java21@sha256:162c4ef04ce49aad1f3f2f882fe5f0926531db015d8db70e06ce2623466163b7
   pullPolicy: IfNotPresent
 
 resources:
